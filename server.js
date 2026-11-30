@@ -6,6 +6,8 @@ import optimizeHandler from "./api/optimize-route.js";
 import trackHandler from "./api/track.js";
 import distanceHandler from "./api/distance.js";
 import loginHandler from "./api/login.js";
+import publicTrackHandler from "./api/public-track.js";
+import publicBookHandler from "./api/public-book.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -75,6 +77,10 @@ app.post("/api/login", async (req, res) => {
     }
   }
 });
+
+// Public endpoints used by the SADEX website (tracking lookup + booking intake)
+app.all("/api/public-track", (req, res) => publicTrackHandler(req, res));
+app.all("/api/public-book", (req, res) => publicBookHandler(req, res));
 
 // Specific route mappings
 app.get("/rider", (req, res) => {

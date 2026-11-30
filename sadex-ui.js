@@ -128,5 +128,10 @@
     try { localStorage.setItem(dayKey(), String(deliveredToday() + n)); } catch (e) { /* ignore */ }
   }
 
-  window.SadexUI = { esc, jsArg, naira, runSummary, emptyState, stopCard, stopList, deliveredToday, countDelivered };
+  // Customer tracking code + link to the public SADEX website (must match api/_public.js).
+  const SITE_URL = "https://sadex-express.vercel.app";
+  const trackingCode = id => "SDX-" + String(id || "").replace(/-/g, "").slice(-6).toUpperCase();
+  const trackingLink = id => `${SITE_URL}/?track=${trackingCode(id)}#book`;
+
+  window.SadexUI = { trackingCode, trackingLink, esc, jsArg, naira, runSummary, emptyState, stopCard, stopList, deliveredToday, countDelivered };
 })();

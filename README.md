@@ -38,3 +38,11 @@ npm run dev
 - `/api/notion` only allows: list orders (riders see active orders only), change an order's
   status, and create an order (CEO only). Orders must be Abuja addresses with a valid Nigerian phone.
 - `/api/track`: riders send GPS; only the CEO can read it.
+- `/api/public-track` (website): anyone with a tracking code **and** the last 4 digits of the
+  receiver's phone sees status, item type, area and (once delivered) the proof photo. Nothing else.
+- `/api/public-book` (website): creates a `Pending` order tagged "(website)". Abuja drop-offs and
+  Nigerian phones only, honeypot + 5 bookings/hour per IP. The CEO confirms the fee.
+- Both public routes only answer browsers on `https://sadex-express.vercel.app` (add more origins
+  in an optional `ALLOWED_ORIGINS` env var, comma-separated).
+- Tracking codes are `SDX-` + the last 6 characters of the Notion page ID. The customer WhatsApp
+  messages now include the code and a tracking link.

@@ -3341,10 +3341,11 @@
       const hasCod = order.codAmount && Number(order.codAmount) > 0;
       const cod_text = hasCod ? `₦${Number(order.codAmount).toLocaleString()}` : "Prepaid / None";
       const delivery_address = order.address || "your destination";
+      const trackLine = `${SadexUI.trackingLink(order.id)} (code *${SadexUI.trackingCode(order.id)}*, then the last 4 digits of your phone)`;
 
-      const inTransitText = `🚚 *SADEX EXPRESS*\n\nHello, your package${fromText} is now *In-Transit* with SADEX Express to: *${delivery_address}*.\n\n💵 *Cash to Collect:* *${cod_text}*\n\nOur dispatch rider is currently en route. Thank you for choosing SADEX!`;
+      const inTransitText = `🚚 *SADEX EXPRESS*\n\nHello, your package${fromText} is now *In-Transit* with SADEX Express to: *${delivery_address}*.\n\n💵 *Cash to Collect:* *${cod_text}*\n\nOur dispatch rider is currently en route.\n\n📍 *Track it:* ${trackLine}\n\nThank you for choosing SADEX!`;
 
-      const deliveredText = `🎉 *SADEX EXPRESS*\n\nHello, your package${fromText} has been safely *Delivered* to: *${delivery_address}*.\n\nThank you for using SADEX Express!\n⭐ Reply 1 to 5 to rate our delivery rider.`;
+      const deliveredText = `🎉 *SADEX EXPRESS*\n\nHello, your package${fromText} has been safely *Delivered* to: *${delivery_address}*.\n\n📸 *Proof of delivery:* ${trackLine}\n\nThank you for using SADEX Express!\n⭐ Reply 1 to 5 to rate our delivery rider.`;
 
       return {
         inTransitLink: `https://wa.me/${order.phone}?text=${encodeURIComponent(inTransitText)}`,

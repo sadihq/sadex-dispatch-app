@@ -26,3 +26,12 @@ export function isAbujaAddress(address) {
   if (OTHER_STATES.test(a)) return false;
   return ABUJA_WORDS.some(w => a.includes(w));
 }
+
+// Best-guess district name for an Abuja address, e.g. "Plot 5, Wuse 2" -> "Wuse 2". "" if none found.
+export function abujaDistrict(address) {
+  const a = String(address || "").toLowerCase();
+  const m = a.match(/\b(wuse|area|zone)\s*(ii|[0-9]{1,2})\b/);
+  if (m) return `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2].toUpperCase()}`;
+  const hit = ABUJA_WORDS.filter(w => !["abuja", "fct"].includes(w) && a.includes(w)).sort((x, y) => y.length - x.length)[0];
+  return hit ? hit.replace(/\b\w/g, c => c.toUpperCase()) : "";
+}
