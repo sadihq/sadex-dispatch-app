@@ -5,6 +5,9 @@ import handler from "./api/notion.js";
 import optimizeHandler from "./api/optimize-route.js";
 import trackHandler from "./api/track.js";
 import distanceHandler from "./api/distance.js";
+import loginHandler from "./api/login.js";
+import publicTrackHandler from "./api/public-track.js";
+import publicBookHandler from "./api/public-book.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,15 +66,21 @@ app.all("/api/track", async (req, res) => {
   }
 });
 
-// CEO Passcode Verification Route
-app.post("/api/verify-pin", (req, res) => {
-  const { pin } = req.body || {};
-  const validPin = process.env.CEO_PIN || "0622";
-  if (String(pin).trim() === String(validPin).trim()) {
-    return res.status(200).json({ success: true, message: "CEO authenticated" });
+// PIN login for riders and the CEO console (same handler Vercel runs)
+app.post("/api/login", async (req, res) => {
+  try {
+    await loginHandler(req, res);
+  } catch (error) {
+    console.error("Login error:", error);
+    if (!res.headersSent) {
+      res.status(500).json({ success: false, message: "Login failed" });
+    }
   }
-  return res.status(401).json({ success: false, message: "Invalid CEO PIN" });
 });
+
+// Public endpoints used by the SADEX website (tracking lookup + booking intake)
+app.all("/api/public-track", (req, res) => publicTrackHandler(req, res));
+app.all("/api/public-book", (req, res) => publicBookHandler(req, res));
 
 // Specific route mappings
 app.get("/rider", (req, res) => {
